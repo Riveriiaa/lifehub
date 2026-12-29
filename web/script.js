@@ -17,8 +17,8 @@ function handleSaveEvent(event) {
     listItem.textContent =titleInput.value + ' | ' + dateInput.value;
     eventList.appendChild(listItem);
 
-const emptyMessage = document.querySelector('#empty-message');
-    emptyMessage.hidden = true;
+    const emptyMessage = document.querySelector('#empty-message');
+        emptyMessage.hidden = true;
 
     eventForm.reset();
     eventForm.hidden = true;
