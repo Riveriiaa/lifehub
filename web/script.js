@@ -1,5 +1,38 @@
 const addEventButton = document.querySelector('#add-event-btn');
 const eventForm = document.querySelector('#event-form');
+const eventList = document.querySelector('#event-list');
+const emptyMessage = document.querySelector('#empty-message');
+
+let events = [];
+
+function saveEvents() {
+    localStorage.setItem('events', JSON.stringify(events));
+}
+
+function loadEvents() {
+    const saved = localStorage.getItem('events');
+    if (saved) {
+        events = JSON.parse(saved);
+        renderEvents();
+    }
+}
+
+function renderEvents() {
+    // listan tyhjennys
+    eventList.innerHTML = '';
+
+    for (const item of events) {
+        const listItem = document.createElement('li');
+        listItem.textContent = item.title + ' | ' + item.date;
+        eventList.appendChild(listItem);
+    }
+
+    if (events.length > 0) {
+        emptyMessage.hidden = true;
+    } else {
+        emptyMessage.hidden = false;
+    }
+}
 
 function handleAddEvent() {
     eventForm.hidden = false;
@@ -12,16 +45,19 @@ function handleSaveEvent(event) {
     const titleInput = document.querySelector('#event-title');
     const dateInput = document.querySelector('#event-date');
 
-    const eventList = document.querySelector('#event-list');
-    const listItem = document.createElement('li');
-    listItem.textContent =titleInput.value + ' | ' + dateInput.value;
-    eventList.appendChild(listItem);
+    const newEvent = {
+        id: Date.now(),
+        title: titleInput.value,
+        date: dateInput.value
+    };
 
-    const emptyMessage = document.querySelector('#empty-message');
-        emptyMessage.hidden = true;
+    events.push(newEvent);
+    saveEvents()
+    renderEvents();
 
     eventForm.reset();
     eventForm.hidden = true;
 }
 
 eventForm.addEventListener('submit', handleSaveEvent);
+loadEvents()
