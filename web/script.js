@@ -1,4 +1,5 @@
 const addEventButton = document.querySelector('#add-event-btn');
+const eventCancel  = document.querySelector('#event-cancel');
 const eventForm = document.querySelector('#event-form');
 const eventList = document.querySelector('#event-list');
 const emptyMessage = document.querySelector('#empty-message');
@@ -48,7 +49,12 @@ function handleAddEvent() {
     eventForm.hidden = false;
 }
 
+function handleCancelEvent(){
+   eventForm.reset();
+   eventForm.hidden = true;
+}
 addEventButton.addEventListener('click', handleAddEvent);
+eventCancel.addEventListener('click', handleCancelEvent);
 
 function handleSaveEvent(event) {
     event.preventDefault();
