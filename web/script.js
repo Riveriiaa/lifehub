@@ -61,9 +61,14 @@ function handleSaveEvent(event) {
     const titleInput = document.querySelector('#event-title');
     const dateInput = document.querySelector('#event-date');
 
+    const cleanTitle = titleInput.value.trim()
+    if (cleanTitle === '' || dateInput.value=== ''){
+    return;
+    }
+
     const newEvent = {
         id: Date.now(),
-        title: titleInput.value,
+        title: cleanTitle,
         date: dateInput.value
     };
 
