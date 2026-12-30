@@ -62,6 +62,7 @@ function handleSaveEvent(event) {
     };
 
     events.push(newEvent);
+    events.sort((a, b) => a.date.localeCompare(b.date));
     saveEvents()
     renderEvents();
 
