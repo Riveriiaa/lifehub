@@ -17,6 +17,12 @@ function loadEvents() {
     }
 }
 
+function deleteEvent(id) {
+    events = events.filter(item => item.id !== id);
+    saveEvents();
+    renderEvents();
+}
+
 function renderEvents() {
     // listan tyhjennys
     eventList.innerHTML = '';
@@ -24,6 +30,10 @@ function renderEvents() {
     for (const item of events) {
         const listItem = document.createElement('li');
         listItem.textContent = item.title + ' | ' + item.date;
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Poista';
+        deleteBtn.addEventListener('click', () => deleteEvent(item.id));
+        listItem.appendChild(deleteBtn);
         eventList.appendChild(listItem);
     }
 
